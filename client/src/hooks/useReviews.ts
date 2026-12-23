@@ -43,12 +43,12 @@ const ReviewsSchema = z.object({
     reader_name: z.string(),
     first_name: z.string(),
     last_name: z.string(),
-    reader_first_name: z.string(),
+    reader_first_name: z.string().nullable(),
 });
 
 const ReviewsSchemaArray = z.array(ReviewsSchema);
 
-export type TReviewsSchema = z.TypeOf<typeof ReviewsSchemaArray>;
+export type TReviewsSchema = z.infer<typeof ReviewsSchemaArray>;
 
 // -----------------------------------------------------------------------------
 

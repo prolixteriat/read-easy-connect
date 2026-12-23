@@ -60,8 +60,8 @@ const ReadersSchema = z.object({
 
 const ReadersSchemaArray = z.array(ReadersSchema);
 
-export type TReaderSchema = z.TypeOf<typeof ReadersSchema>;
-export type TReadersSchema = z.TypeOf<typeof ReadersSchemaArray>;
+export type TReaderSchema = z.infer<typeof ReadersSchema>;
+export type TReadersSchema = z.infer<typeof ReadersSchemaArray>;
 
 // -----------------------------------------------------------------------------
 

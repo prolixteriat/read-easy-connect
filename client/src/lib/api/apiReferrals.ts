@@ -17,7 +17,7 @@ const AddReferralSchema = z.object({
     area_id: z.number().nullable().optional()
 });
 
-export type TAddReferralData = z.TypeOf<typeof AddReferralSchema>;
+export type TAddReferralData = z.infer<typeof AddReferralSchema>;
 
 const EditReferralSchema = z.object({
     referral_id: z.number(),
@@ -31,7 +31,7 @@ const EditReferralSchema = z.object({
     area_id: z.number().nullable().optional()
 });
 
-export type TEditReferralData = z.TypeOf<typeof EditReferralSchema>;
+export type TEditReferralData = z.infer<typeof EditReferralSchema>;
 
 // -----------------------------------------------------------------------------
 

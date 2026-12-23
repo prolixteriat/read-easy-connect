@@ -37,7 +37,7 @@ const AddCoachSchema = z.object({
     notes: z.string().optional(),    
 });
 
-export type TAddCoachData = z.TypeOf<typeof AddCoachSchema>;
+export type TAddCoachData = z.infer<typeof AddCoachSchema>;
 
 const EditCoachSchema = z.object({
     coach_id: z.number(),
@@ -69,7 +69,7 @@ const EditCoachSchema = z.object({
     notes: z.string().optional(),
 });
 
-export type TEditCoachData = z.TypeOf<typeof EditCoachSchema>;
+export type TEditCoachData = z.infer<typeof EditCoachSchema>;
 
 // -----------------------------------------------------------------------------
 

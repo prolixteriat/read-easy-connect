@@ -1,7 +1,7 @@
-DROP DATABASE IF EXISTS `readeasyconnect_v3`;
-CREATE DATABASE `readeasyconnect_v3`;
+DROP DATABASE IF EXISTS `readeasyconnect`;
+CREATE DATABASE `readeasyconnect`;
 
-USE `readeasyconnect_v2`;
+USE `readeasyconnect`;
 
 CREATE TABLE `regions` (
 	`region_id` INT AUTO_INCREMENT PRIMARY KEY,

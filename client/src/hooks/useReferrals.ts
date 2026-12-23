@@ -43,8 +43,8 @@ const ReferralsSchema = z.object({
 
 const ReferralsSchemaArray = z.array(ReferralsSchema);
 
-export type TReferralSchema = z.TypeOf<typeof ReferralsSchema>;
-export type TReferralsSchema = z.TypeOf<typeof ReferralsSchemaArray>;
+export type TReferralSchema = z.infer<typeof ReferralsSchema>;
+export type TReferralsSchema = z.infer<typeof ReferralsSchemaArray>;
 
 // -----------------------------------------------------------------------------
 

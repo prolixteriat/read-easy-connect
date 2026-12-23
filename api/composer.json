@@ -3,13 +3,13 @@
     "description": "Read Easy Connect web application API",
     "license": "MIT",    
     "require": {
-        "slim/slim": "4.*",
-        "slim/psr7": "^1.6",
+        "slim/slim": "4.16.3",
+        "slim/psr7": "^1.9",
         "selective/basepath": "^2.1",
         "monolog/monolog": "^3.3",
-        "phpmailer/phpmailer": "^6.9",
+        "phpmailer/phpmailer": "7.4",
         "firebase/php-jwt": "^7.0",
-        "spomky-labs/otphp": "^11.3",
+        "spomky-labs/otphp": "11.6",
         "endroid/qr-code": "^6.0"
     },
     "require-dev": {

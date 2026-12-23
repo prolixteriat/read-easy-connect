@@ -12,7 +12,7 @@ const AddLessonSchema = z.object({
     venue_id: z.number(),
 });
 
-export type TAddLessonData = z.TypeOf<typeof AddLessonSchema>;
+export type TAddLessonData = z.infer<typeof AddLessonSchema>;
 
 const EditLessonSchema = z.object({
     lesson_id: z.number(),
@@ -25,7 +25,7 @@ const EditLessonSchema = z.object({
     notes: z.string().optional(),
 });
 
-export type TEditLessonData = z.TypeOf<typeof EditLessonSchema>;
+export type TEditLessonData = z.infer<typeof EditLessonSchema>;
 
 // -----------------------------------------------------------------------------
 

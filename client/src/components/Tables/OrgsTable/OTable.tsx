@@ -620,7 +620,7 @@ export function OTable({ data, onSave, showDisabled, setShowDisabled, showReader
                     `w-full rounded-lg py-2.5 text-sm font-medium leading-5 text-blue-700 ring-white ring-opacity-60 ring-offset-2 ring-offset-blue-400 focus:outline-none focus:ring-2 ${
                       selected
                         ? 'bg-white shadow'
-                        : 'text-blue-100 hover:bg-white/[0.12] hover:text-white'
+                        : 'text-blue-100 hover:bg-white/12 hover:text-white'
                     }`
                   }>
                     Info
@@ -629,7 +629,7 @@ export function OTable({ data, onSave, showDisabled, setShowDisabled, showReader
                     `w-full rounded-lg py-2.5 text-sm font-medium leading-5 text-blue-700 ring-white ring-opacity-60 ring-offset-2 ring-offset-blue-400 focus:outline-none focus:ring-2 ${
                       selected
                         ? 'bg-white shadow'
-                        : 'text-blue-100 hover:bg-white/[0.12] hover:text-white'
+                        : 'text-blue-100 hover:bg-white/12 hover:text-white'
                     }`
                   }>
                     Contacts ({contactsData?.filter(contact => contact.disabled === 0).length || 0})
@@ -638,7 +638,7 @@ export function OTable({ data, onSave, showDisabled, setShowDisabled, showReader
                     `w-full rounded-lg py-2.5 text-sm font-medium leading-5 text-blue-700 ring-white ring-opacity-60 ring-offset-2 ring-offset-blue-400 focus:outline-none focus:ring-2 ${
                       selected
                         ? 'bg-white shadow'
-                        : 'text-blue-100 hover:bg-white/[0.12] hover:text-white'
+                        : 'text-blue-100 hover:bg-white/12 hover:text-white'
                     }`
                   }>
                     Notes ({notesData?.length || 0})

@@ -17,7 +17,7 @@ const AddContactSchema = z.object({
     marketing_consent_source: z.string().nullable().optional(),
 });
 
-export type TAddContactData = z.TypeOf<typeof AddContactSchema>;
+export type TAddContactData = z.infer<typeof AddContactSchema>;
 
 const EditContactSchema = z.object({
     contact_id: z.number(),
@@ -33,7 +33,7 @@ const EditContactSchema = z.object({
     disabled: z.number().optional(),
 });
 
-export type TEditContactData = z.TypeOf<typeof EditContactSchema>;
+export type TEditContactData = z.infer<typeof EditContactSchema>;
 
 // -----------------------------------------------------------------------------
 

@@ -61,10 +61,10 @@ const OrgNotesSchema = z.object({
 
 const OrgNotesSchemaArray = z.array(OrgNotesSchema);
 
-export type TNoteSchema = z.TypeOf<typeof NotesSchema>;
-export type TNotesSchema = z.TypeOf<typeof NotesSchemaArray>;
-export type TOrgNoteSchema = z.TypeOf<typeof OrgNotesSchema>;
-export type TOrgNotesSchema = z.TypeOf<typeof OrgNotesSchemaArray>;
+export type TNoteSchema = z.infer<typeof NotesSchema>;
+export type TNotesSchema = z.infer<typeof NotesSchemaArray>;
+export type TOrgNoteSchema = z.infer<typeof OrgNotesSchema>;
+export type TOrgNotesSchema = z.infer<typeof OrgNotesSchemaArray>;
 
 // -----------------------------------------------------------------------------
 

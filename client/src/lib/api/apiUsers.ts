@@ -17,14 +17,14 @@ const AddUserSchema = z.object({
 
 });
 
-export type TAddUserData = z.TypeOf<typeof AddUserSchema>;
+export type TAddUserData = z.infer<typeof AddUserSchema>;
 
 const EditProfileSchema = z.object({
     first_name: z.string().optional(),
     last_name: z.string().optional(),
 });
 
-export type TEditProfileData = z.TypeOf<typeof EditProfileSchema>;
+export type TEditProfileData = z.infer<typeof EditProfileSchema>;
 
 const EditUserSchema = z.object({
     user_id: z.number(),
@@ -35,7 +35,7 @@ const EditUserSchema = z.object({
     status: z.string().optional(),
 });
 
-export type TEditUserData = z.TypeOf<typeof EditUserSchema>;
+export type TEditUserData = z.infer<typeof EditUserSchema>;
 
 const CompleteMfaSetupSchema = z.object({
     email: z.string(),
@@ -45,14 +45,14 @@ const CompleteMfaSetupSchema = z.object({
     token: z.string(),
 });
 
-export type TCompleteMfaSetupData = z.TypeOf<typeof CompleteMfaSetupSchema>;
+export type TCompleteMfaSetupData = z.infer<typeof CompleteMfaSetupSchema>;
 
 const CreateResetTokenSchema = z.object({
     email: z.string(),
     expiry: z.number().optional(),
 });
 
-export type TCreateResetTokenData = z.TypeOf<typeof CreateResetTokenSchema>;
+export type TCreateResetTokenData = z.infer<typeof CreateResetTokenSchema>;
 
 const LoginSchema = z.object({
     email: z.string(),
@@ -60,7 +60,7 @@ const LoginSchema = z.object({
     mfa_code: z.string().optional(),
 });
 
-export type TLoginData = z.TypeOf<typeof LoginSchema>;
+export type TLoginData = z.infer<typeof LoginSchema>;
 
 const LogoutSchema = z.object({});
 
@@ -71,7 +71,7 @@ const SubmitResetSchema = z.object({
     token: z.string(),
 });
 
-export type TSubmitResetData = z.TypeOf<typeof SubmitResetSchema>;
+export type TSubmitResetData = z.infer<typeof SubmitResetSchema>;
 
 // -----------------------------------------------------------------------------
 

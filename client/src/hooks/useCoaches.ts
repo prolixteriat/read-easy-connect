@@ -67,8 +67,8 @@ const CoachesSchema = CoachSchema.omit({
 
 const CoachesSchemaArray = z.array(CoachesSchema);
 
-export type TCoachSchema = z.TypeOf<typeof CoachSchema>;
-export type TCoachesSchema = z.TypeOf<typeof CoachesSchemaArray>;
+export type TCoachSchema = z.infer<typeof CoachSchema>;
+export type TCoachesSchema = z.infer<typeof CoachesSchemaArray>;
 
 // -----------------------------------------------------------------------------
 // Define hooks.

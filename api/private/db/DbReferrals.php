@@ -139,9 +139,10 @@ class DbReferrals extends DbBase {
                 ? $this->encrypt_field($params['reader_first_name'])
                 : $result['first_name'];
             $area_id = array_key_exists('area_id', $params) ? $params['area_id'] : $result['area_id'];
+            $by_id = array_key_exists('by_id', $params) ? $params['by_id'] : $result['by_id'];
 
             $sql = 'UPDATE referrals SET org_id = :org_id, contact_id = :contact_id, status = :status, referral = :referral, 
-                    referral_at = :referral_at, first_name = :first_name, area_id = :area_id WHERE referral_id = :referral_id';
+                    referral_at = :referral_at, first_name = :first_name, area_id = :area_id, by_id = :by_id WHERE referral_id = :referral_id';
             $stmt = $this->conn->prepare($sql);
             $stmt->execute([
                 ':org_id'       => $org_id,
@@ -151,6 +152,7 @@ class DbReferrals extends DbBase {
                 ':referral_at'  => $referral_at,
                 ':first_name'   => $first_name,
                 ':area_id'      => $area_id,
+                ':by_id'        => $by_id,
                 ':referral_id'  => $referral_id
             ]);
             

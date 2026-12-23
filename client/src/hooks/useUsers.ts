@@ -34,7 +34,7 @@ const UsersSchema = z.object({
 
 const UsersSchemaArray = z.array(UsersSchema);
 
-export type TUsersSchema = z.TypeOf<typeof UsersSchemaArray>;
+export type TUsersSchema = z.infer<typeof UsersSchemaArray>;
 
 // -----------------------------------------------------------------------------
 

@@ -35,8 +35,8 @@ const ContactsSchema = z.object({
 
 const ContactsSchemaArray = z.array(ContactsSchema);
 
-export type TContactSchema = z.TypeOf<typeof ContactsSchema>;
-export type TContactsSchema = z.TypeOf<typeof ContactsSchemaArray>;
+export type TContactSchema = z.infer<typeof ContactsSchema>;
+export type TContactsSchema = z.infer<typeof ContactsSchemaArray>;
 
 // -----------------------------------------------------------------------------
 

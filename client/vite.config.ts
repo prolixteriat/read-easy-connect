@@ -8,9 +8,9 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   resolve: {
     alias: {
-      '@components': path.resolve(__dirname, './src/components'),
-      '@hooks': path.resolve(__dirname, './src/hooks'),
-      '@lib': path.resolve(__dirname, './src/lib'),
+      '@components': path.resolve(import.meta.dirname, './src/components'),
+      '@hooks': path.resolve(import.meta.dirname, './src/hooks'),
+      '@lib': path.resolve(import.meta.dirname, './src/lib'),
     },
   },  
   
@@ -19,6 +19,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
+      manifestFilename: 'pwa/site.webmanifest',
       manifest: {
         name: 'Read Easy Connect',
         short_name: 'ReadEasy',
@@ -26,12 +27,12 @@ export default defineConfig({
         theme_color: '#ffffff',
         icons: [
           {
-            src: 'pwa/android-chrome-192x192.png',
+            src: '/pwa/android-chrome-192x192.png',
             sizes: '192x192',
             type: 'image/png'
           },
           {
-            src: 'pwa/android-chrome-512x512.png',
+            src: '/pwa/android-chrome-512x512.png',
             sizes: '512x512',
             type: 'image/png'
           }

@@ -39,7 +39,7 @@ const EditReaderSchema = z.object({
     ons4_3: ons4StatusEnum.optional(),
 });
 
-export type TEditReaderData = z.TypeOf<typeof EditReaderSchema>;
+export type TEditReaderData = z.infer<typeof EditReaderSchema>;
 
 const AddReaderSchema = z.object({
     area_id: z.number().optional(),
@@ -50,7 +50,7 @@ const AddReaderSchema = z.object({
     notes: z.string().nullable().optional(),
 });
 
-export type TAddReaderData = z.TypeOf<typeof AddReaderSchema>;
+export type TAddReaderData = z.infer<typeof AddReaderSchema>;
 
 // -----------------------------------------------------------------------------
 

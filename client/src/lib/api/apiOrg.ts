@@ -10,7 +10,7 @@ const AddAffiliateSchema = z.object({
     region_id: z.number(),
 });
 
-export type TAddAffiliateData = z.TypeOf<typeof AddAffiliateSchema>;
+export type TAddAffiliateData = z.infer<typeof AddAffiliateSchema>;
 
 const EditAffiliateSchema = z.object({
     affiliate_id: z.number(),
@@ -19,7 +19,7 @@ const EditAffiliateSchema = z.object({
     disabled: z.boolean().optional(),
 });
 
-export type TEditAffiliateData = z.TypeOf<typeof EditAffiliateSchema>;
+export type TEditAffiliateData = z.infer<typeof EditAffiliateSchema>;
 
 const AddAreaSchema = z.object({
     name: z.string(),
@@ -27,7 +27,7 @@ const AddAreaSchema = z.object({
     org_area: z.number().optional(),
 });
 
-export type TAddAreaData = z.TypeOf<typeof AddAreaSchema>;
+export type TAddAreaData = z.infer<typeof AddAreaSchema>;
 
 const EditAreaSchema = z.object({
     area_id: z.number(),
@@ -38,7 +38,7 @@ const EditAreaSchema = z.object({
 
 });
 
-export type TEditAreaData = z.TypeOf<typeof EditAreaSchema>;
+export type TEditAreaData = z.infer<typeof EditAreaSchema>;
 
 const AddRegionSchema = z.object({
     name: z.string(),
@@ -65,7 +65,7 @@ const AddOrgSchema = z.object({
     action: z.number().optional(),
 });
 
-export type TAddOrgData = z.TypeOf<typeof AddOrgSchema>;
+export type TAddOrgData = z.infer<typeof AddOrgSchema>;
 
 const EditOrgSchema = z.object({
     org_id: z.number(),
@@ -90,9 +90,9 @@ const EditOrgSchema = z.object({
     disabled: z.number().optional(),
 });
 
-export type TEditOrgData = z.TypeOf<typeof EditOrgSchema>;
+export type TEditOrgData = z.infer<typeof EditOrgSchema>;
 
-export type TAddRegionData = z.TypeOf<typeof AddRegionSchema>;
+export type TAddRegionData = z.infer<typeof AddRegionSchema>;
 
 const EditRegionSchema = z.object({
     region_id: z.number(),
@@ -100,7 +100,7 @@ const EditRegionSchema = z.object({
     disabled: z.boolean().optional(),
 });
 
-export type TEditRegionData = z.TypeOf<typeof EditRegionSchema>;
+export type TEditRegionData = z.infer<typeof EditRegionSchema>;
 
 const AddVenueSchema = z.object({
     name: z.string(),
@@ -111,7 +111,7 @@ const AddVenueSchema = z.object({
     notes: z.string().optional(),
 });
 
-export type TAddVenueData = z.TypeOf<typeof AddVenueSchema>;
+export type TAddVenueData = z.infer<typeof AddVenueSchema>;
 
 const EditVenueSchema = z.object({
     venue_id: z.number(),
@@ -124,7 +124,7 @@ const EditVenueSchema = z.object({
     disabled: z.number().optional(),
 });
 
-export type TEditVenueData = z.TypeOf<typeof EditVenueSchema>;
+export type TEditVenueData = z.infer<typeof EditVenueSchema>;
 
 // -----------------------------------------------------------------------------
 

@@ -12,6 +12,7 @@ import { referralfStatusLabels, referralfStatusColors, type TReferralStatus } fr
 import { type TReferralSchema } from '@hooks/useReferrals';
 import { useOrgs, useAreas } from '@hooks/useOrg';
 import { useContacts } from '@hooks/useContact';
+import { useUsers } from '@hooks/useUsers';
 import { useReferralNotes } from '@hooks/useNotes';
 import { Button, ErrorDialog, Loading } from '@components/Common';
 import { ReferralNotesDisplay, type ReferralNotesDisplayRef } from '@components/Common/ReferralNotesDisplay';
@@ -197,6 +198,8 @@ export function RTable({ data, onSave, showClosed, setShowClosed, showCoaches, s
   const [showUnsavedDialog, setShowUnsavedDialog] = useState(false);
   const [showUnsavedEditDialog, setShowUnsavedEditDialog] = useState(false);
   const { data: notesData, error: notesError, isLoading: notesLoading, mutate: notesMutate } = useReferralNotes(selectedRow?.referral_id);
+  const { data: usersData } = useUsers();
+  const coordinators = useMemo(() => usersData?.filter(user => user.role === 'coordinator' && user.disabled === 0) || [], [usersData]);
   const referralNotesRef = React.useRef<ReferralNotesDisplayRef>(null);
   const [newReferral, setNewReferral] = useState({
     org_id: 0,
@@ -273,7 +276,8 @@ export function RTable({ data, onSave, showClosed, setShowClosed, showCoaches, s
       },
     },
     {
-      accessorKey: 'status',
+      id: 'status',
+      accessorFn: (row) => referralfStatusLabels[row.status as TReferralStatus] || '',
       header: () => {
         const statusFiltered = availableStatuses.some(s => !selectedStatuses.has(s));
         return (
@@ -321,8 +325,8 @@ export function RTable({ data, onSave, showClosed, setShowClosed, showCoaches, s
         </div>
         );
       },
-      cell: ({ getValue }) => {
-        const status = getValue() as keyof typeof referralfStatusLabels;
+      cell: ({ row }) => {
+        const status = row.original.status as TReferralStatus;
         return (
           <span className={`px-2 py-1 text-xs rounded-full ${referralfStatusColors[status] ?? 'bg-gray-100 text-gray-800'}`}>
             {referralfStatusLabels[status]}
@@ -449,6 +453,9 @@ export function RTable({ data, onSave, showClosed, setShowClosed, showCoaches, s
 
   const validateEditForm = () => {
     const newErrors: Record<string, string> = {};
+    if (selectedRow && !selectedRow.by_id) {
+      newErrors.coordinator = 'Coordinator is required';
+    }
     if (selectedRow && !selectedRow.referral.trim()) {
       newErrors.referral = 'Enquiry is required';
     }
@@ -826,6 +833,23 @@ export function RTable({ data, onSave, showClosed, setShowClosed, showCoaches, s
                               ))}
                             </select>
                           </div>
+                        </div>
+                        <div>
+                          <label htmlFor='edit-coordinator' className='block text-sm font-medium text-gray-700'>Coordinator *</label>
+                          <select
+                            id='edit-coordinator'
+                            name='by_id'
+                            autoComplete='off'
+                            className={`w-full rounded-md border p-2 ${tableState.errors.coordinator ? 'border-red-500' : ''}`}
+                            value={selectedRow.by_id}
+                            onChange={(e) => setSelectedRow({ ...selectedRow, by_id: Number(e.target.value) })}
+                          >
+                            <option value={0}>-- Select Coordinator --</option>
+                            {coordinators.map(user => (
+                              <option key={user.user_id} value={user.user_id}>{user.first_name} {user.last_name}</option>
+                            ))}
+                          </select>
+                          {tableState.errors.coordinator && <p className='text-red-500 text-xs mt-1'>{tableState.errors.coordinator}</p>}
                         </div>
                       </div>
                       <div className='flex justify-end gap-2 mt-4'>

@@ -86,9 +86,9 @@ const LessonsSchemaArray = z.array(LessonsSchema);
 const LessonsCoachSchemaArray = z.array(LessonsCoachSchema);
 const LessonsReaderSchemaArray = z.array(LessonsReaderSchema);
 
-export type TLessonsSchema = z.TypeOf<typeof LessonsSchemaArray>;
-export type TLessonsCoachSchema = z.TypeOf<typeof LessonsCoachSchemaArray>;
-export type TLessonsReaderSchema = z.TypeOf<typeof LessonsReaderSchemaArray>;
+export type TLessonsSchema = z.infer<typeof LessonsSchemaArray>;
+export type TLessonsCoachSchema = z.infer<typeof LessonsCoachSchemaArray>;
+export type TLessonsReaderSchema = z.infer<typeof LessonsReaderSchemaArray>;
 
 // -----------------------------------------------------------------------------
 

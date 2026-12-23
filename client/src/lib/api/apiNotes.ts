@@ -12,7 +12,7 @@ const AddCoachNoteSchema = z.object({
     note_at: z.string().optional(),
 });
 
-export type TAddCoachNoteData = z.TypeOf<typeof AddCoachNoteSchema>;
+export type TAddCoachNoteData = z.infer<typeof AddCoachNoteSchema>;
 
 const AddReaderNoteSchema = z.object({
     about_id: z.number(),
@@ -20,7 +20,7 @@ const AddReaderNoteSchema = z.object({
     note_at: z.string().optional(),
 });
 
-export type TAddReaderNoteData = z.TypeOf<typeof AddReaderNoteSchema>;
+export type TAddReaderNoteData = z.infer<typeof AddReaderNoteSchema>;
 
 const AddReferralNoteSchema = z.object({
     about_id: z.number(),
@@ -28,7 +28,7 @@ const AddReferralNoteSchema = z.object({
     note_at: z.string().optional(),
 });
 
-export type TAddReferralNoteData = z.TypeOf<typeof AddReferralNoteSchema>;
+export type TAddReferralNoteData = z.infer<typeof AddReferralNoteSchema>;
 
 const EditCoachNoteSchema = z.object({
     note_id: z.number(),
@@ -36,7 +36,7 @@ const EditCoachNoteSchema = z.object({
     note_at: z.string().optional(),
 });
 
-export type TEditCoachNoteData = z.TypeOf<typeof EditCoachNoteSchema>;
+export type TEditCoachNoteData = z.infer<typeof EditCoachNoteSchema>;
 
 const AddOrgNoteSchema = z.object({
     about_id: z.number(),
@@ -45,7 +45,7 @@ const AddOrgNoteSchema = z.object({
     type: z.custom<TOrgType>().nullable().optional(),
 });
 
-export type TAddOrgNoteData = z.TypeOf<typeof AddOrgNoteSchema>;
+export type TAddOrgNoteData = z.infer<typeof AddOrgNoteSchema>;
 
 const EditOrgNoteSchema = z.object({
     note_id: z.number(),
@@ -54,7 +54,7 @@ const EditOrgNoteSchema = z.object({
     type: z.custom<TOrgType>().nullable().optional(),
 });
 
-export type TEditOrgNoteData = z.TypeOf<typeof EditOrgNoteSchema>;
+export type TEditOrgNoteData = z.infer<typeof EditOrgNoteSchema>;
 
 const EditReaderNoteSchema = z.object({
     note_id: z.number(),
@@ -62,7 +62,7 @@ const EditReaderNoteSchema = z.object({
     note_at: z.string().optional(),
 });
 
-export type TEditReaderNoteData = z.TypeOf<typeof EditReaderNoteSchema>;
+export type TEditReaderNoteData = z.infer<typeof EditReaderNoteSchema>;
 
 const EditReferralNoteSchema = z.object({
     note_id: z.number(),
@@ -70,7 +70,7 @@ const EditReferralNoteSchema = z.object({
     note_at: z.string().optional(),
 });
 
-export type TEditReferralNoteData = z.TypeOf<typeof EditReferralNoteSchema>;
+export type TEditReferralNoteData = z.infer<typeof EditReferralNoteSchema>;
 
 // -----------------------------------------------------------------------------
 

@@ -95,11 +95,11 @@ const OrgsSchemaArray = z.array(OrgsSchema);
 const RegionsSchemaArray = z.array(RegionsSchema);
 const VenuesSchemaArray = z.array(VenuesSchema);
 
-export type TAffiliatesSchema = z.TypeOf<typeof AffiliatesSchemaArray>;
-export type TAreasSchema = z.TypeOf<typeof AreasSchemaArray>;
-export type TOrgsSchema = z.TypeOf<typeof OrgsSchemaArray>;
-export type TRegionsSchema = z.TypeOf<typeof RegionsSchemaArray>;
-export type TVenuesSchema = z.TypeOf<typeof VenuesSchemaArray>;
+export type TAffiliatesSchema = z.infer<typeof AffiliatesSchemaArray>;
+export type TAreasSchema = z.infer<typeof AreasSchemaArray>;
+export type TOrgsSchema = z.infer<typeof OrgsSchemaArray>;
+export type TRegionsSchema = z.infer<typeof RegionsSchemaArray>;
+export type TVenuesSchema = z.infer<typeof VenuesSchemaArray>;
 
 
 // -----------------------------------------------------------------------------

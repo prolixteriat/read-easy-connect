@@ -38,8 +38,8 @@ const LoansSchema = z.object({
 
 const LoansSchemaArray = z.array(LoansSchema);
 
-export type TLoanSchema = z.TypeOf<typeof LoansSchema>;
-export type TLoansSchema = z.TypeOf<typeof LoansSchemaArray>;
+export type TLoanSchema = z.infer<typeof LoansSchema>;
+export type TLoansSchema = z.infer<typeof LoansSchemaArray>;
 
 // -----------------------------------------------------------------------------
 

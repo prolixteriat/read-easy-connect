@@ -15,7 +15,7 @@ const AddReviewSchema = z.object({
     notes: z.string().optional(),
 });
 
-export type TAddReviewData = z.TypeOf<typeof AddReviewSchema>;
+export type TAddReviewData = z.infer<typeof AddReviewSchema>;
 
 const EditReviewSchema = z.object({
     review_id: z.number(),
@@ -28,7 +28,7 @@ const EditReviewSchema = z.object({
     notes: z.string().optional(),
 });
 
-export type TEditReviewData = z.TypeOf<typeof EditReviewSchema>;
+export type TEditReviewData = z.infer<typeof EditReviewSchema>;
 
 // -----------------------------------------------------------------------------
 

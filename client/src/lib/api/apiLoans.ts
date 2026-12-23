@@ -13,7 +13,7 @@ const AddLoanSchema = z.object({
     status: z.string().optional(),
 });
 
-export type TAddLoanData = z.TypeOf<typeof AddLoanSchema>;
+export type TAddLoanData = z.infer<typeof AddLoanSchema>;
 
 const EditLoanSchema = z.object({
     loan_id: z.number(),
@@ -24,7 +24,7 @@ const EditLoanSchema = z.object({
 });
 // -----------------------------------------------------------------------------
 
-export type TEditLoanData = z.TypeOf<typeof EditLoanSchema>;
+export type TEditLoanData = z.infer<typeof EditLoanSchema>;
 
 export async function addLoan(data: TAddLoanData): Promise<IApiResponse> {
     const url = `${apiBaseUrl}/loans/add-loan`;

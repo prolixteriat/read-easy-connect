@@ -137,10 +137,10 @@ const AuditLogsSchemaArray = z.array(AuditLogsSchema);
 const CoachDetailSchemaArray = z.array(CoachDetailSchema);
 const ReaderDetailSchemaArray = z.array(ReaderDetailSchema);
 
-export type TAuditLogsSchema = z.TypeOf<typeof AuditLogsSchemaArray>;
-export type TCoachDetailSchema = z.TypeOf<typeof CoachDetailSchemaArray>;
-export type TReaderDetailSchema = z.TypeOf<typeof ReaderDetailSchemaArray>;
-export type TDashboardSchema = z.TypeOf<typeof DashboardSchema>;
+export type TAuditLogsSchema = z.infer<typeof AuditLogsSchemaArray>;
+export type TCoachDetailSchema = z.infer<typeof CoachDetailSchemaArray>;
+export type TReaderDetailSchema = z.infer<typeof ReaderDetailSchemaArray>;
+export type TDashboardSchema = z.infer<typeof DashboardSchema>;
 
 // -----------------------------------------------------------------------------
 
