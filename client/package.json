@@ -67,6 +67,7 @@
     "node-gyp": "13.2.0",
     "react-router": "^7.18.5",
     "serialize-javascript": "^7.0.5",
+    "source-map-js": "^1.2.2",
     "tar": "^8.0.2",
     "undici": "^8.14.1"
   }
